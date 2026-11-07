@@ -10,9 +10,9 @@ import { base, input } from "../library/airtable.internal";
 //
 const table = base.getTable("General Info Test");
 const recordId = input.config().recordId;
-await getGeneralInfo(recordId);
+await getClientInfo(recordId);
 
-async function getGeneralInfo(recordId) {
+async function getClientInfo(recordId) {
     const record = await table.selectRecordAsync(recordId, { fields: ["eImmigration URL"] });
     const url = record.getCellValueAsString("eImmigration URL");
     const id = getClientIdFromUrl(url);
@@ -20,8 +20,8 @@ async function getGeneralInfo(recordId) {
         input.secret("eImmigrationUsername"),
         input.secret("eImmigrationPassword")
     );
-    let info = await getClientGeneralInfo(authToken, id);
-    await copyGeneralInfoToAirtable(info);
+    let info = await retrieveClientInfo(authToken, id);
+    await transferClientInfo(info);
 }
 
 function getClientIdFromUrl(url) {
@@ -33,7 +33,7 @@ function getClientIdFromUrl(url) {
     return result[1];
 }
 
-async function copyGeneralInfoToAirtable(generalInfo) {
+async function transferClientInfo(info) {
     const updateData = {};
     const stringFieldMap = {
         fullName: "Full Name",
@@ -45,8 +45,8 @@ async function copyGeneralInfoToAirtable(generalInfo) {
         aNumber: "A Number",
         preferredName: "Preferred Name",
     };
-    for (const [giName, atName] of Object.entries(stringFieldMap)) {
-        const value = generalInfo[giName];
+    for (const [iName, atName] of Object.entries(stringFieldMap)) {
+        const value = info[iName];
         if (value) {
             updateData[atName] = value;
         }
@@ -57,8 +57,8 @@ async function copyGeneralInfoToAirtable(generalInfo) {
         pronouns: "Pronouns",
         primaryLanguage: "Primary Language",
     };
-    for (const [giName, atName] of Object.entries(singleSelectFieldMap)) {
-        const value = generalInfo[giName];
+    for (const [iName, atName] of Object.entries(singleSelectFieldMap)) {
+        const value = info[iName];
         if (value) {
             updateData[atName] = { name: value };
         }
@@ -66,8 +66,8 @@ async function copyGeneralInfoToAirtable(generalInfo) {
     const dateFieldMap = {
         birthDate: "Date of Birth",
     };
-    for (const [giName, atName] of Object.entries(dateFieldMap)) {
-        const value = generalInfo[giName];
+    for (const [iName, atName] of Object.entries(dateFieldMap)) {
+        const value = info[iName];
         if (value) {
             const [mm, dd, yyyy] = value.split("/");
             updateData[atName] = `${yyyy}-${mm}-${dd}`;
@@ -101,9 +101,9 @@ async function getAuthToken(username, password) {
     return result.token;
 }
 
-async function getClientGeneralInfo(authToken, clientID) {
+async function retrieveClientInfo(authToken, clientID) {
     const rootURL = "https://www.eimmigration.com/OasisLegalServices/api/v1";
-    const generalInfo = {};
+    const clientInfo = {};
 
     // get the fields from the overall client info
     const generalFields = {
@@ -129,7 +129,7 @@ async function getClientGeneralInfo(authToken, clientID) {
     }
     const result = await response.json();
     for (const [fname, fvalue] of Object.entries(generalFields)) {
-        generalInfo[fname] = result[fvalue];
+        clientInfo[fname] = result[fvalue];
     }
 
     // get the custom fields
@@ -146,15 +146,15 @@ async function getClientGeneralInfo(authToken, clientID) {
             },
         });
         if (response.status === 404) {
-            generalInfo[fname] = "";
+            clientInfo[fname] = "";
             continue;
         }
         if (!response.ok) {
             throw new Error(`HTTP error! Status: ${response.status}`);
         }
         const result = await response.json();
-        generalInfo[fname] = result.fieldValue;
+        clientInfo[fname] = result.fieldValue;
     }
 
-    return generalInfo;
+    return clientInfo;
 }
