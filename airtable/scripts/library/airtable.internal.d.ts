@@ -6,19 +6,19 @@ export interface Input {
     secret(key: string): string;
 }
 // noinspection JSUnusedGlobalSymbols
-export const input: Input;
+export let input: Input;
 
 export interface Output {
     text(text: string): void;
 }
 // noinspection JSUnusedGlobalSymbols
-export const output: Output;
+export let output: Output;
 
 export interface Base {
     getTable(idOrName: string): Table;
 }
 // noinspection JSUnusedGlobalSymbols
-export const base: Base;
+export let base: Base;
 
 export function remoteFetchAsync(url: string, options: RequestInit): Promise<Response>;
 

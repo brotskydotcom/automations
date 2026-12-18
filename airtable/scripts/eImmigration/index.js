@@ -1,6 +1,7 @@
 import { getAuthToken } from "../library/auth.ts";
 import { readFileSync } from "fs";
 import { dumpFields } from "./fields.js";
+import { doit } from "./putClientInfoSingle.js";
 
 async function showAuthToken() {
     const creds = JSON.parse(readFileSync("../../local/eImmigration-creds.json", "utf8"));
@@ -8,27 +9,17 @@ async function showAuthToken() {
     console.log(authToken);
 }
 
-async function getCaseCustomFields() {
+async function putPhoneField() {
     const creds = JSON.parse(readFileSync("../../local/eImmigration-creds.json", "utf8"));
     const authToken = await getAuthToken(creds.username, creds.password);
     const rootURL = "https://www.eimmigration.com/OasisLegalServices/api/v1";
-    const caseURL = rootURL + "/CaseCustomFields";
-    const caseResponse = await fetch(caseURL, {
-        headers: {
-            Authorization: "Bearer " + authToken,
-        },
-    });
-    if (!caseResponse.ok) {
-        throw new Error(`Error getting case data: ${JSON.stringify(caseResponse)}`);
-    }
-    const caseData = await caseResponse.json();
-    return caseData.data;
+    await doit("Phone Number", "(510) 926-5555", authToken, 2397);
 }
 
 function main() {
     // dumpFields("clientCustom");
     // dumpFields("caseCustom");
-    showAuthToken();
+    putPhoneField().then();
 }
 
 main();
