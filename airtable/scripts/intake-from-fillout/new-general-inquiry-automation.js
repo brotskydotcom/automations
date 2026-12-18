@@ -31,14 +31,15 @@ const formNamedFieldMap = {
 // noinspection SpellCheckingInspection
 const stringFieldMap = {
     // map from field IDs in General Inquiry Form table to All Contacts table
-    fldrgAOfCe3Axxprk: "fldGF8G0cEoxqKgrd", // Full Name -> Name
+    fldpkdYrHZtKGstvS: "fldlSr0iya5IalcBN", // First Name -> First Name
+    fldpI7ynpetm4H5Hh: "fldKYCYg3VjiWvGx1", // Middle Name -> Middle Name
+    fldy58hrtAIBFmJ4B: "fldFSPRHe5X6kMKp6", // Last Name -> Last Name
     fldLqNQKwzU9W07l2: "fldG8MGdqTySJhHJ4", // Preferred Name -> Preferred Name
     fldPXPC6kjOgxgJku: "fldli2SXrunrRmRap", // Email -> Email
     fldeFK3Gkz0E9rfSA: "fldpgAXOS3LnRVb4B", // City -> City
     fldYqCvfEE7epiqqH: "fldAKnzpM4C78B68g", // Zip Code -> Zip Code
     fldK8W2ZczRKOlnV0: "fldp6DqsrrskD9Kwc", // Preferred Language - Other -> Preferred Language (Other)
     fldUM9r7ZpETOnXYt: "flddEBS3pVsatT6Zh", // A Number -> A Number
-    fldJKQPw75j2HzPLN: "fldwaD4ycbdumuQpv", // Country of Origin -> Country of Origin
     fldW3vEpJ2R7RnfFE: "fldXCH3uVyuqLEzJY", // Assistance/Request -> Service Request Information
     fldSwXCqBFD6mU2zh: "fldmBNjj0iWyG3ZkI", // Attorney - Not Sure/Other -> Attorney Info
 };
@@ -48,8 +49,11 @@ const singleChoiceFieldMap = {
     // map from field IDs in General Inquiry Form table to All Contacts table
     fldbL2M482evbXy1C: "fldfeDUc7AwkLAcxn", // Preferred Language -> Preferred Language
     fldcMicusItnPJAld: "fld0q3mP5U6GRA1uT", // State -> State
+    fldWbHF9Zz8WSA427: "fldb2N9N3UJXiUVJR", // Country of Origin -> Country of Origin
     fldnBRerNM3AvLNmr: "fld3SiQOVVKjHrw9n", // Do you identify as LGBTQ+? -> LGBTQ+?
     fldFztlWXdFr5ZFkT: "fldR65HViIaus0ARp", // Do you currently have an attorney? -> Currently have attorney?
+    fldNzoynZL9DdooAB: "fld4CXzWfW6LwLYBS", // Do you share this phone number? -> Do you share this phone number?
+    fldrVvRSvKZCzqZ2S: "fldm4IIicx77mZ68w", // Ok to leave message? -> Ok to leave message?,
 };
 
 // noinspection SpellCheckingInspection
